@@ -13,7 +13,7 @@ async function api(aksi, data = {}) {
 }
 
 function tampil(layar) {
-  ['layarPin', 'layarMenu', 'layarBarang', 'layarKasir', 'layarCek'].forEach((id) => ($(id).hidden = id !== layar));
+  ['layarPin', 'layarMenu', 'layarBarang', 'layarKasir', 'layarCek', 'layarUang'].forEach((id) => ($(id).hidden = id !== layar));
 }
 const pesan = (teks) => ($('pesan').textContent = teks);
 const GAGAL = 'Tidak bisa terhubung. Cek internet dan URL di config.js.';

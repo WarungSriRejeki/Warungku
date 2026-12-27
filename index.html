@@ -25,6 +25,9 @@
     #cariCek { font-size:1.2rem; letter-spacing:0; }
     .kartu { background:#fff; border-radius:12px; padding:10px 14px; }
     .kartu.tipis { border-left:10px solid var(--kuning); }
+    #layarUang { display:grid; gap:12px; }
+    #layarUang input, select { font:inherit; font-size:1.1rem; letter-spacing:0; text-align:left; width:100%; min-height:56px; border:2px solid var(--hijau); border-radius:12px; padding:0 12px; background:#fff; color:var(--teks); }
+    #ringkas { white-space:pre-line; }
   </style>
 </head>
 <body>
@@ -42,7 +45,7 @@
         <button id="btnKasir">Kasir</button>
         <button id="btnBarang">Barang</button>
         <button id="btnCek">Cek harga & stok</button>
-        <button disabled>Keuangan<small>Tahap 5</small></button>
+        <button id="btnUang">Keuangan</button>
       </div>
       <button id="btnKeluar" class="kedua">Keluar</button>
     </section>
@@ -95,13 +98,44 @@
       <button id="btnMenipis" class="kedua"></button>
       <div id="hasilCek"></div>
     </section>
+    <section id="layarUang" hidden>
+      <button id="btnUangKembali" class="kedua">Kembali ke menu</button>
+      <div id="ringkas" class="kartu"></div>
+      <h2>Catat uang</h2>
+      <form id="formKas">
+        <label>Jenis
+          <select id="kJenis">
+            <option value="Pengeluaran">Pengeluaran warung</option>
+            <option value="Belanja stok">Belanja stok barang</option>
+            <option value="Prive">Prive (dipakai pribadi)</option>
+            <option value="Mutasi">Pindah GoPay ke bank</option>
+            <option value="Saldo awal">Saldo awal (sekali saja)</option>
+          </select>
+        </label>
+        <label id="lDompet">Dompet
+          <select id="kDompet"><option>Laci</option><option>GoPay</option><option>Bank</option></select>
+        </label>
+        <label>Jumlah (Rp)<input id="kJumlah" inputmode="numeric" required></label>
+        <label>Keterangan<input id="kKet"></label>
+        <button id="btnKas">Simpan catatan</button>
+      </form>
+      <h2>Tutup kas hari ini</h2>
+      <form id="formTutup">
+        <label>Uang di laci yang dihitung (Rp)<input id="tHitung" inputmode="numeric" required></label>
+        <label>Total QRIS hari ini di aplikasi GoPay (Rp)<input id="tGopay" inputmode="numeric" required></label>
+        <label>Catatan<input id="tKet"></label>
+        <p id="hasilTutup"></p>
+        <button id="btnTutup">Simpan tutup kas</button>
+      </form>
+    </section>
     <p id="pesan" role="status"></p>
   </main>
   <script src="config.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
-  <script src="app.js?v=4"></script>
+  <script src="app.js?v=5"></script>
   <script src="barang.js?v=3"></script>
   <script src="kasir.js?v=3"></script>
   <script src="cek.js?v=4"></script>
+  <script src="uang.js?v=5"></script>
 </body>
 </html>
