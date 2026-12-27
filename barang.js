@@ -51,37 +51,55 @@ function tutupForm() {
   $('daftar').hidden = false;
 }
 
+// Pembaca barcode ZXing-C++ (kuat di iPhone Safari), dimuat saat halaman dibuka
+const pustaka = document.createElement('script');
+pustaka.src = 'https://cdn.jsdelivr.net/npm/barcode-detector@3.2.5/dist/iife/ponyfill.js';
+document.head.append(pustaka);
+
 async function stopKamera() {
   const p = pemindai;
   pemindai = null;
   $('btnStop').hidden = true;
-  if (p) { try { await p.stop(); p.clear(); } catch {} }
+  if (p && p.aliran) p.aliran.getTracks().forEach((t) => t.stop());
+  $('kamera').replaceChildren();
 }
 
 async function scan() {
   if (pemindai) return;
-  pemindai = new Html5Qrcode('kamera', {
-    formatsToSupport: ['EAN_13', 'EAN_8', 'UPC_A', 'UPC_E', 'CODE_128', 'CODE_39']
-      .map((f) => Html5QrcodeSupportedFormats[f]),
-    experimentalFeatures: { useBarCodeDetectorIfSupported: true } // pemindai bawaan HP jika ada
-  });
+  if (!window.BarcodeDetectionAPI) return pesan('Pemindai belum siap. Tunggu sebentar, lalu coba lagi.');
+  const sesi = (pemindai = {});
   $('btnStop').hidden = false;
   try {
-    await pemindai.start({ facingMode: 'environment' }, {
-        fps: 15,
-        qrbox: (w, h) => ({ width: Math.floor(w * 0.9), height: Math.floor(h * 0.5) }),
-        // gambar beresolusi tinggi agar garis barcode terbaca
-        videoConstraints: { facingMode: 'environment', width: { ideal: 1920 }, height: { ideal: 1080 } }
-      },
-      async (kode) => {
-        if (!pemindai) return;
+    sesi.aliran = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: 'environment', width: { ideal: 1920 }, height: { ideal: 1080 } }
+    });
+    if (pemindai !== sesi) return sesi.aliran.getTracks().forEach((t) => t.stop());
+    const video = document.createElement('video');
+    video.muted = true;
+    video.playsInline = true;
+    video.style.width = '100%';
+    video.srcObject = sesi.aliran;
+    $('kamera').replaceChildren(video);
+    await video.play();
+    pesan('Arahkan barcode, jarak sekitar 20 cm.');
+
+    const pembaca = new BarcodeDetectionAPI.BarcodeDetector({
+      formats: ['ean_13', 'ean_8', 'upc_a', 'upc_e', 'code_128', 'code_39']
+    });
+    while (pemindai === sesi) {
+      const hasil = await pembaca.detect(video);
+      if (pemindai === sesi && hasil.length) {
+        const kode = hasil[0].rawValue;
         await stopKamera();
-        const ada = semuaBarang.find((b) => b.barcode === kode);
-        bukaForm(ada, kode);
-      });
-  } catch {
+        bukaForm(semuaBarang.find((b) => b.barcode === kode), kode);
+        return;
+      }
+      await new Promise((lanjut) => setTimeout(lanjut, 150));
+    }
+  } catch (err) {
+    if (pemindai !== sesi) return;
     await stopKamera();
-    pesan('Kamera tidak bisa dibuka. Izinkan akses kamera di browser.');
+    pesan('Pemindai gagal: ' + err.message);
   }
 }
 
