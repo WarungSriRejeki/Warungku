@@ -21,6 +21,10 @@
     .dua button:not(.aktif) { background:#fff; color:var(--hijau); border:2px solid var(--hijau); }
     .total { display:flex; justify-content:space-between; font-size:1.5rem; margin:0; }
     #sudahMasuk { width:28px; min-height:28px; vertical-align:middle; }
+    #layarCek, #hasilCek { display:grid; gap:10px; }
+    #cariCek { font-size:1.2rem; letter-spacing:0; }
+    .kartu { background:#fff; border-radius:12px; padding:10px 14px; }
+    .kartu.tipis { border-left:10px solid var(--kuning); }
   </style>
 </head>
 <body>
@@ -37,7 +41,7 @@
       <div class="menu">
         <button id="btnKasir">Kasir</button>
         <button id="btnBarang">Barang</button>
-        <button disabled>Cek harga & stok<small>Tahap 4</small></button>
+        <button id="btnCek">Cek harga & stok</button>
         <button disabled>Keuangan<small>Tahap 5</small></button>
       </div>
       <button id="btnKeluar" class="kedua">Keluar</button>
@@ -85,12 +89,19 @@
       <button id="btnBayar" hidden>Selesaikan penjualan</button>
       <button id="btnBatalJual" class="kedua" hidden>Batalkan penjualan terakhir</button>
     </section>
+    <section id="layarCek" hidden>
+      <button id="btnCekKembali" class="kedua">Kembali ke menu</button>
+      <input id="cariCek" type="search" placeholder="Cari nama barang">
+      <button id="btnMenipis" class="kedua"></button>
+      <div id="hasilCek"></div>
+    </section>
     <p id="pesan" role="status"></p>
   </main>
   <script src="config.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
-  <script src="app.js?v=3"></script>
+  <script src="app.js?v=4"></script>
   <script src="barang.js?v=3"></script>
   <script src="kasir.js?v=3"></script>
+  <script src="cek.js?v=4"></script>
 </body>
 </html>
