@@ -6,6 +6,13 @@
   <title>Warungku</title>
   <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <style>
+    #daftar { display:grid; gap:12px; margin-top:12px; }
+    #isiDaftar { display:grid; gap:8px; }
+    #isiDaftar button { text-align:left; padding:8px 14px; background:#fff; color:var(--teks); }
+    #formBarang input, #cari { font-size:1.1rem; letter-spacing:0; text-align:left; padding:0 14px; }
+    #btnKembali { margin-bottom:4px; }
+  </style>
 </head>
 <body>
   <header><h1>Warungku</h1></header>
@@ -20,15 +27,40 @@
     <section id="layarMenu" hidden>
       <div class="menu">
         <button disabled>Kasir<small>Tahap 3</small></button>
-        <button disabled>Barang<small>Tahap 2</small></button>
+        <button id="btnBarang">Barang</button>
         <button disabled>Cek harga & stok<small>Tahap 4</small></button>
         <button disabled>Keuangan<small>Tahap 5</small></button>
       </div>
       <button id="btnKeluar" class="kedua">Keluar</button>
     </section>
+    <section id="layarBarang" hidden>
+      <button id="btnKembali" class="kedua">Kembali ke menu</button>
+      <div id="daftar">
+        <button id="btnScan">Scan barcode</button>
+        <button id="btnManual" class="kedua">Tambah barang tanpa barcode</button>
+        <div id="kamera"></div>
+        <button id="btnStop" class="kedua" hidden>Tutup kamera</button>
+        <input id="cari" type="search" placeholder="Cari nama barang">
+        <div id="isiDaftar"></div>
+      </div>
+      <form id="formBarang" hidden>
+        <h2 id="judulForm"></h2>
+        <label>Barcode (boleh kosong)<input id="fBarcode" inputmode="numeric"></label>
+        <label>Nama barang<input id="fNama" required></label>
+        <label>Satuan (pcs, kg, liter)<input id="fSatuan" required></label>
+        <label>Harga modal (Rp)<input id="fModal" inputmode="numeric" required></label>
+        <label>Harga jual (Rp)<input id="fJual" inputmode="numeric" required></label>
+        <label>Stok sekarang<input id="fStok" inputmode="decimal" required></label>
+        <label>Stok minimum<input id="fMin" inputmode="decimal" required></label>
+        <button id="btnSimpan">Simpan barang</button>
+        <button id="btnBatal" type="button" class="kedua">Batal</button>
+      </form>
+    </section>
     <p id="pesan" role="status"></p>
   </main>
   <script src="config.js"></script>
-  <script src="app.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
+  <script src="app.js?v=2"></script>
+  <script src="barang.js?v=2"></script>
 </body>
 </html>
