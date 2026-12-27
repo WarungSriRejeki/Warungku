@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Warungku</title>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><h1>Warungku</h1></header>
+  <main>
+    <section id="layarPin" hidden>
+      <form id="formPin">
+        <label for="pin">Masukkan PIN</label>
+        <input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="6" required>
+        <button id="btnMasuk">Masuk</button>
+      </form>
+    </section>
+    <section id="layarMenu" hidden>
+      <div class="menu">
+        <button disabled>Kasir<small>Tahap 3</small></button>
+        <button disabled>Barang<small>Tahap 2</small></button>
+        <button disabled>Cek harga & stok<small>Tahap 4</small></button>
+        <button disabled>Keuangan<small>Tahap 5</small></button>
+      </div>
+      <button id="btnKeluar" class="kedua">Keluar</button>
+    </section>
+    <p id="pesan" role="status"></p>
+  </main>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
