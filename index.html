@@ -28,6 +28,9 @@
     #layarUang { display:grid; gap:12px; }
     #layarUang input, select { font:inherit; font-size:1.1rem; letter-spacing:0; text-align:left; width:100%; min-height:56px; border:2px solid var(--hijau); border-radius:12px; padding:0 12px; background:#fff; color:var(--teks); }
     #ringkas { white-space:pre-line; }
+    #layarRekap, #isiRekap { display:grid; gap:10px; }
+    #layarRekap input { font-size:1.2rem; letter-spacing:0; width:100%; }
+    #hasilRekap { white-space:pre-line; margin:0; }
   </style>
 </head>
 <body>
@@ -46,6 +49,7 @@
         <button id="btnBarang">Barang</button>
         <button id="btnCek">Cek harga & stok</button>
         <button id="btnUang">Keuangan</button>
+        <button id="btnRekap">Rekap jaga</button>
       </div>
       <button id="btnKeluar" class="kedua">Keluar</button>
     </section>
@@ -128,14 +132,24 @@
         <button id="btnTutup">Simpan tutup kas</button>
       </form>
     </section>
+    <section id="layarRekap" hidden>
+      <button id="btnRekapKembali" class="kedua">Kembali ke menu</button>
+      <p>Isi sisa barang yang berkurang. Yang tidak berubah, biarkan kosong.</p>
+      <div id="isiRekap"></div>
+      <label>Total QRIS selama ditinggal (Rp)<input id="rQris" inputmode="numeric"></label>
+      <label>Uang di laci sekarang (Rp)<input id="rLaci" inputmode="numeric"></label>
+      <p id="hasilRekap" class="kartu"></p>
+      <button id="btnSimpanRekap">Simpan rekap</button>
+    </section>
     <p id="pesan" role="status"></p>
   </main>
   <script src="config.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
-  <script src="app.js?v=5"></script>
+  <script src="app.js?v=6"></script>
   <script src="barang.js?v=3"></script>
   <script src="kasir.js?v=3"></script>
   <script src="cek.js?v=4"></script>
   <script src="uang.js?v=5"></script>
+  <script src="rekap.js?v=6"></script>
 </body>
 </html>
