@@ -12,6 +12,15 @@
     #isiDaftar button { text-align:left; padding:8px 14px; background:#fff; color:var(--teks); }
     #formBarang input, #cari { font-size:1.1rem; letter-spacing:0; text-align:left; padding:0 14px; }
     #btnKembali { margin-bottom:4px; }
+    #layarKasir, #keranjang, #pilihan, #areaCash { display:grid; gap:10px; }
+    #pilihan { grid-template-columns:1fr 1fr; max-height:300px; overflow:auto; }
+    #pilihan button { padding:8px; }
+    #cariJual, #diterima, .baris input { font-size:1.2rem; letter-spacing:0; width:100%; }
+    .baris { display:grid; grid-template-columns:1fr 90px 60px; gap:8px; align-items:center; background:#fff; padding:8px; border-radius:12px; }
+    .dua { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .dua button:not(.aktif) { background:#fff; color:var(--hijau); border:2px solid var(--hijau); }
+    .total { display:flex; justify-content:space-between; font-size:1.5rem; margin:0; }
+    #sudahMasuk { width:28px; min-height:28px; vertical-align:middle; }
   </style>
 </head>
 <body>
@@ -26,7 +35,7 @@
     </section>
     <section id="layarMenu" hidden>
       <div class="menu">
-        <button disabled>Kasir<small>Tahap 3</small></button>
+        <button id="btnKasir">Kasir</button>
         <button id="btnBarang">Barang</button>
         <button disabled>Cek harga & stok<small>Tahap 4</small></button>
         <button disabled>Keuangan<small>Tahap 5</small></button>
@@ -56,11 +65,32 @@
         <button id="btnBatal" type="button" class="kedua">Batal</button>
       </form>
     </section>
+    <section id="layarKasir" hidden>
+      <button id="btnKasirKembali" class="kedua">Kembali ke menu</button>
+      <input id="cariJual" type="search" placeholder="Cari nama barang">
+      <div id="pilihan"></div>
+      <h2>Keranjang</h2>
+      <div id="keranjang"></div>
+      <p class="total">Total <strong id="total">Rp0</strong></p>
+      <div class="dua">
+        <button id="btnCash">Cash</button>
+        <button id="btnQris">QRIS</button>
+      </div>
+      <div id="areaCash" hidden>
+        <label>Uang diterima (Rp)<input id="diterima" inputmode="numeric"></label>
+        <button id="btnPas" type="button" class="kedua">Uang pas</button>
+        <p class="total">Kembalian <strong id="kembali">Rp0</strong></p>
+      </div>
+      <label id="areaQris" hidden><input id="sudahMasuk" type="checkbox"> Uang sudah masuk di aplikasi GoPay</label>
+      <button id="btnBayar" hidden>Selesaikan penjualan</button>
+      <button id="btnBatalJual" class="kedua" hidden>Batalkan penjualan terakhir</button>
+    </section>
     <p id="pesan" role="status"></p>
   </main>
   <script src="config.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
-  <script src="app.js?v=2"></script>
-  <script src="barang.js?v=2"></script>
+  <script src="app.js?v=3"></script>
+  <script src="barang.js?v=3"></script>
+  <script src="kasir.js?v=3"></script>
 </body>
 </html>
