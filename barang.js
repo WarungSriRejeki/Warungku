@@ -60,10 +60,19 @@ async function stopKamera() {
 
 async function scan() {
   if (pemindai) return;
-  pemindai = new Html5Qrcode('kamera');
+  pemindai = new Html5Qrcode('kamera', {
+    formatsToSupport: ['EAN_13', 'EAN_8', 'UPC_A', 'UPC_E', 'CODE_128', 'CODE_39']
+      .map((f) => Html5QrcodeSupportedFormats[f]),
+    experimentalFeatures: { useBarCodeDetectorIfSupported: true } // pemindai bawaan HP jika ada
+  });
   $('btnStop').hidden = false;
   try {
-    await pemindai.start({ facingMode: 'environment' }, { fps: 10, qrbox: { width: 260, height: 140 } },
+    await pemindai.start({ facingMode: 'environment' }, {
+        fps: 15,
+        qrbox: (w, h) => ({ width: Math.floor(w * 0.9), height: Math.floor(h * 0.5) }),
+        // gambar beresolusi tinggi agar garis barcode terbaca
+        videoConstraints: { facingMode: 'environment', width: { ideal: 1920 }, height: { ideal: 1080 } }
+      },
       async (kode) => {
         if (!pemindai) return;
         await stopKamera();
